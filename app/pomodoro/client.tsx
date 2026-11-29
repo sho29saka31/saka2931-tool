@@ -22,17 +22,17 @@ export default function Client() {
         setRunning(false);
         if (mode === "work") { setDone((d) => d + 1); setMode("break"); setLeft(BREAK); }
         else { setMode("work"); setLeft(WORK); }
-        if ("vibrate" in navigator) navigator.vibrate?.(300);
+        navigator.vibrate?.(300);
       }
     }, 250);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running, mode]);
 
-  useEffect(() => { document.title = `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")} | tool`; }, [left]);
-
   const mm = String(Math.floor(left / 60)).padStart(2, "0");
   const ss = String(left % 60).padStart(2, "0");
+  useEffect(() => { document.title = `${mm}:${ss} | tool`; }, [mm, ss]);
+
   const reset = () => { setRunning(false); setMode("work"); setLeft(WORK); };
   return (
     <div className="text-center">
