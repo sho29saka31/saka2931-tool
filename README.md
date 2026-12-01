@@ -1,6 +1,6 @@
 # tool
 
-登録不要・無料で使えるシンプルなWebツール集(文字数カウント、パスワード生成、カラー変換、ポモドーロ、JSON整形、日付計算)。
+登録不要・無料で使えるシンプルなWebツール集(文字数カウント、文字種変換、テキスト差分比較、JSON整形、エンコード変換、カラー変換、パスワード生成、QRコード作成、ランダム抽選、単位変換、割合・税計算、日付計算、ポモドーロタイマー)。ツールの一覧は `app/tools.ts`。
 
 - 公開URL: https://tool.saka2931.jp
 - 構成: TypeScript / Next.js (App Router) / [vinext](https://github.com/cloudflare/vinext) / Tailwind CSS / Cloudflare Workers
@@ -39,3 +39,9 @@ npm run deploy    # ビルドして本番へデプロイ
 ```
 
 前提: `saka2931.jp` が同じ Cloudflare アカウントのゾーンとして管理されていること(独自ドメインの DNS レコードと証明書は自動で作成されます)。
+
+## 緊急メンテナンス
+
+`worker.ts` が、saka2931.jp の公開 API(`/api/maintenance/tool`)から機能フラグを読み(20秒キャッシュ、1.5秒でタイムアウト)、有効なあいだは全ページをメンテナンス画面(HTTP 503、`Retry-After: 600`)にします。`robots.txt`・`sitemap.xml`・`/_next/`・`favicon.ico` は止めません。取得に失敗したときは止めません。
+
+Worker のシークレット `MAINTENANCE_VIEWER_CODE`(任意)を設定すると、`?viewer=<合言葉>` を付けて開いたブラウザ(Cookie `maint-viewer`)だけは、メンテナンス中も通常どおり表示できます。
