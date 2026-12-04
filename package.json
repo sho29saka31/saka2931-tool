@@ -6,23 +6,23 @@
   "dependencies": {
     "@vinext/cloudflare": "^1.4.0",
     "qrcode": "^1.5.4",
-    "react": "latest",
-    "react-dom": "latest",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-server-dom-webpack": "^19.3.1",
     "vinext": "^1.4.6"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.0-rc.4",
-    "@tailwindcss/postcss": "latest",
-    "@types/node": "latest",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.6",
     "@types/qrcode": "^1.5.6",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "@vitejs/plugin-rsc": "^0.5.39",
     "cf": "^1.0.0-rc.4",
-    "tailwindcss": "latest",
-    "typescript": "latest",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
     "vite": "^8.3.0"
   },
   "type": "module",
@@ -33,6 +33,7 @@
     "deploy": "vinext-cloudflare deploy"
   },
   "overrides": {
-    "fflate": "0.7.5"
+    "fflate": "0.7.5",
+    "ws": "^8.23.1"
   }
 }

@@ -2,6 +2,9 @@
 import { useState } from "react";
 import { btn, input } from "../components/ToolShell";
 
+// 面数の上限。2^32 以上だと下の limit が 0 になり、ループが終わらなくなるため
+const MAX_SIDES = 1_000_000;
+
 function rnd(max: number) {
   const limit = Math.floor(0x100000000 / max) * max;
   const b = new Uint32Array(1);
@@ -22,7 +25,7 @@ export default function Client() {
     for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
     setPicked(a.map((x, i) => `${i + 1}. ${x}`).join("\n"));
   };
-  const roll = () => setDice(Array.from({ length: Math.min(Math.max(count, 1), 20) }, () => rnd(Math.max(sides, 2)) + 1));
+  const roll = () => setDice(Array.from({ length: Math.min(Math.max(count, 1), 20) }, () => rnd(Math.min(Math.max(Math.floor(sides) || 2, 2), MAX_SIDES)) + 1));
   return (
     <div className="space-y-8">
       <section className="space-y-2">
@@ -37,7 +40,7 @@ export default function Client() {
       <section className="space-y-2">
         <h2 className="font-semibold">サイコロ</h2>
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <input type="number" min={2} className={`${input} w-24`} value={sides} onChange={(e) => setSides(+e.target.value)} /> 面 ×
+          <input type="number" min={2} max={MAX_SIDES} className={`${input} w-24`} value={sides} onChange={(e) => setSides(+e.target.value)} /> 面 ×
           <input type="number" min={1} max={20} className={`${input} w-24`} value={count} onChange={(e) => setCount(+e.target.value)} /> 個
           <button className={btn} onClick={roll}>振る</button>
         </div>
