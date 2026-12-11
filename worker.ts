@@ -10,7 +10,11 @@ const FLAG_URL = "https://saka2931.jp/api/maintenance/tool";
 const CACHE_MS = 60_000;
 let cached: { active: boolean; at: number } | null = null;
 
-type Env = { MAINTENANCE_VIEWER_CODE?: string; FLAGS?: { get(key: string, options?: { cacheTtl?: number }): Promise<string | null> } };
+type Env = {
+  MAINTENANCE_VIEWER_CODE?: string;
+  FLAGS?: { get(key: string, options?: { cacheTtl?: number }): Promise<string | null> };
+  VIEWER_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
+};
 
 async function readFlag(env: Env): Promise<boolean> {
   try {
@@ -60,12 +64,23 @@ async function viewerToken(code: string): Promise<string> {
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-async function viewerOk(request: Request, env: { MAINTENANCE_VIEWER_CODE?: string }): Promise<{ ok: boolean; redirect?: Response }> {
+// 合言葉の総当たりを防ぐため、?viewer= の試行を IP ごとに数える(バインディングが無い環境や、数えられないときは制限しない)
+async function viewerLimited(request: Request, env: Env): Promise<boolean> {
+  const ip = request.headers.get("cf-connecting-ip");
+  if (!ip || !env.VIEWER_LIMITER) return false;
+  try {
+    return !(await env.VIEWER_LIMITER.limit({ key: `viewer:${ip}` })).success;
+  } catch {
+    return false;
+  }
+}
+
+async function viewerOk(request: Request, env: Env): Promise<{ ok: boolean; redirect?: Response }> {
   const code = env.MAINTENANCE_VIEWER_CODE;
   if (!code) return { ok: false };
   const url = new URL(request.url);
   const given = url.searchParams.get("viewer");
-  if (given !== null && timingSafeEqual(given, code)) {
+  if (given !== null && !(await viewerLimited(request, env)) && timingSafeEqual(given, code)) {
     url.searchParams.delete("viewer");
     const token = await viewerToken(code);
     return { ok: true, redirect: new Response(null, { status: 302, headers: { Location: url.toString(), "Set-Cookie": `maint-viewer=${token}; Path=/; HttpOnly; Secure; SameSite=Lax` } }) };
