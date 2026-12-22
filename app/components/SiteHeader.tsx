@@ -8,10 +8,10 @@ export function SiteHeader() {
           tool.saka2931.jp
         </Link>
         <nav className="flex items-center gap-5 text-sm text-gray-600">
-          <a href="https://saka2931.jp" className="hover:text-gray-900">
+          <a href="https://saka2931.jp" target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
             運営者情報
           </a>
-          <a href="https://game.saka2931.jp" className="hover:text-gray-900">
+          <a href="https://game.saka2931.jp" target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
             game
           </a>
         </nav>
