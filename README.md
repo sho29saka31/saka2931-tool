@@ -1,6 +1,6 @@
 # tool
 
-登録不要・無料で使えるシンプルなWebツール集(文字数カウント、文字種変換、テキスト差分比較、JSON整形、エンコード変換、カラー変換、パスワード生成、QRコード作成、ランダム抽選、単位変換、割合・税計算、日付計算、ポモドーロタイマー)。ツールの一覧は `app/tools.ts`。
+登録不要・無料で使えるシンプルなWebツール集(テキスト、開発、画像・抽選、計算・時間、調べものの5分類で46種。文字数カウント、差分比較、JSON整形、正規表現、ハッシュ、画像の縮小・変換、和暦・年齢、ローン計算、カメラ・マイク確認など)。ツールの一覧は `app/tools.ts`。
 
 - 公開URL: https://tool.saka2931.jp
 - 構成: TypeScript / Next.js (App Router) / [vinext](https://github.com/cloudflare/vinext) / Tailwind CSS / Cloudflare Workers
